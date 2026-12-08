@@ -1,0 +1,13 @@
+# Normalize line endings across Windows/Linux containers & hooks (ISSUE-001)
+* text=auto
+
+# Shell scripts, Git hooks, Redis Lua, SQL, YAML, Dockerfiles MUST stay LF
+*.sh text eol=lf
+*.lua text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+Dockerfile text eol=lf
+.githooks/* text eol=lf
