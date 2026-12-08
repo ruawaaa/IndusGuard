@@ -1,0 +1,50 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Java / JVM
+*.class
+*.log
+*.ctxt
+hs_err_pid*
+replay_pid*
+
+# IDE
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.vscode/
+.classpath
+.project
+.settings/
+
+# Python (iot-simulator / eval-runner)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & Secrets (NEVER commit real API keys or factory configs)
+.env
+.env.*
+!.env.example
+application-local-secret.yml
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

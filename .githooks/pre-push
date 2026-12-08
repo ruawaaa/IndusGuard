@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+# Git safety guardrail: block force-push to main/master and warn on dangerous pushes
+remote="$1"
+url="$2"
+
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ] || [ "$remote_ref" = "refs/heads/master" ]; then
+    if [ "$remote_sha" != "0000000000000000000000000000000000000000" ] && [ -n "$remote_sha" ]; then
+      if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+        echo "BLOCKED: Non-fast-forward (force) push to $remote_ref is forbidden by IndusGuard git guardrails." >&2
+        exit 1
+      fi
+    fi
+  fi
+done
+
+exit 0

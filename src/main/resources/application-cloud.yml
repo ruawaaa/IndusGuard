@@ -1,0 +1,7 @@
+indusguard:
+  llm:
+    provider: openai-compatible
+    base-url: ${DASHSCOPE_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    api-key: ${DASHSCOPE_API_KEY:demo-not-configured}
+    model-name: ${DASHSCOPE_CHAT_MODEL:qwen3-max}
+    temperature: 0.1

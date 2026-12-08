@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: indusguard
+  profiles:
+    default: cloud
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:indusguard}
+    username: ${POSTGRES_USER:indusguard}
+    password: ${POSTGRES_PASSWORD:indusguard_dev}
+    hikari:
+      maximum-pool-size: 16
+      minimum-idle: 4
+      connection-timeout: 5000
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000ms
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: indusguard-alarm-consumer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: manual_immediate
+      concurrency: 4
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+indusguard:
+  kafka:
+    alarm-topic: iot-device-alarm
+  diagnosis:
+    timeout-seconds: 15
+    core-pool-size: 4
+    max-pool-size: 8
+    queue-capacity: 100
+    stale-sweep-interval-ms: 30000
+    stale-diagnosing-threshold-seconds: 60
+    max-retry-count: 3
+  embedding:
+    base-url: ${EMBEDDING_BASE_URL:http://localhost:11434}
+    model-name: ${EMBEDDING_MODEL:bge-m3}
+    dimension: ${EMBEDDING_DIM:1024}
+  escalation:
+    p1-overdue-minutes: 10
+    feishu-webhook-url: ${FEISHU_WEBHOOK_URL:}
